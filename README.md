@@ -31,6 +31,26 @@ Decord is good at handling random access patterns, which is rather common during
 
 ![Speed up](https://user-images.githubusercontent.com/3307514/71223638-7199f300-2289-11ea-9e16-104038f94a55.png)
 
+## Maintained CUDA 12.8 / `pt210` setup
+
+This workspace uses Decord `0.6.0` from the public source tag `v0.6.0` at
+`https://github.com/dmlc/decord.git`. Build it after creating the shared
+Python 3.11 / PyTorch `2.10.0+cu128` / CUDA 12.8 environment:
+
+```bash
+# From the workspace root
+bash apps/lhm-plusplus/envs/torch210-cu128/create_env.sh
+conda activate pt210
+bash third_party/decord/setup.sh
+```
+
+The default build is CPU/FFmpeg decoding because LHM++ does not require NVDEC.
+Set `DECORD_USE_CUDA=ON` only when the destination machine has the matching CUDA
+SDK and NVDEC headers. Decord has no model weights. Its only non-Python build
+dependency is FFmpeg plus a C/C++ toolchain; the setup script initializes the
+public Git submodules and builds from source because a suitable Python 3.11 wheel
+is not assumed.
+
 ## Installation
 
 ### Install via pip
